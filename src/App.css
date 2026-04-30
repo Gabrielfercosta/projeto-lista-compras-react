@@ -1,0 +1,63 @@
+.principal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px; 
+  margin-bottom: 20px;
+  flex-direction: column;
+}
+
+hr{
+  border: none;
+  border-top: 1px solid #888;
+  width: 100%;
+  margin: 16px 0
+}
+
+.check{
+  display: flex;
+  flex-direction: row;
+}
+
+.relatorio{
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.inputs {
+  flex-direction: row;
+  display: flex;
+  justify-content: center;
+}
+
+.inputs p{
+  margin-right: 20px;
+}
+
+li{
+  display: 'flex';
+  align-items: 'center';
+  gap: '10px';
+  font-size: 20px;
+}
+
+button{
+  border-radius: 20px;
+  width: 10%;
+  padding: 10px;
+  font-size: 15px;
+}
+
+input{
+  border-radius: 20px;
+  width: 20%;      
+  padding: 8px;     
+  font-size: 16px;  
+  box-sizing: border-box;
+}
+
+.inputNome{
+  margin-right: 20px;
+  width: 250px;
+}
