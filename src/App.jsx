@@ -1,84 +1,78 @@
-import { useState } from 'react'
-import './App.css'
+import { useState } from "react"
+import "./App.css"
 
 function App() {
+  const [itens, setItens] = useState([])
+  const [nome, setNome] = useState("")
+  const [quantidade, setQuantidade] = useState(1)
+  const [filtro, setFiltro] = useState("todos")
 
-  const [novoNome, setNovoNome] = useState("");
-  const [quantidade, setQuantidade] = useState("");
-  const [itens, setItens] = useState([]);
-  const [mostrarPendentes, setMostrarPendentes] = useState(false);
-  const [mostrarComprados, setMostrarComprados] = useState(false);
-  const pendentes = itens.filter(i => i.comprado === false);
-  const comprados = itens.filter(i => i.comprado === true);
-  let marker;
-  let itensFiltrados;
-  if(mostrarPendentes && mostrarComprados){
-    itensFiltrados = itens
-    marker = true;
-  }else if(!mostrarPendentes && !mostrarComprados){
-    itensFiltrados = itens
-    marker = true;
-  }else if(!mostrarPendentes && mostrarComprados){
-    itensFiltrados = itens.filter(i => i.comprado === true)
-    marker = false;
-  }else if(mostrarPendentes && !mostrarComprados){
-    itensFiltrados = itens.filter(i => i.comprado === false)
-    marker = true;
-  }
-  
-  function adicionar(){
-    if (novoNome.trim() === "") return;
-    
-    const item = {
-      nome: novoNome,
-      quantidade: quantidade,
+  function adicionarItem() {
+    if (!nome.trim()) return
+    setItens(prev => [...prev, {
+      id: Date.now(),
+      nome,
+      quantidade: Number(quantidade),
       comprado: false
-    };
-    setItens([...itens, item]);
-    
-    setNovoNome("");
-    setQuantidade("");
-  }
-  
-  function alternarComprado(indice) {
-  const novosItens = itens.map((item, i) => {
-    if (i === indice) {
-      return { ...item, comprado: !item.comprado };
-    }
-    return item;
-  });
-  setItens(novosItens);  
+    }])
+    setNome("")
+    setQuantidade(1)
   }
 
-  return(
-    <div className='principal'>
+  function removerItem(id) {
+    setItens(prev => prev.filter(item => item.id !== id))
+  }
+
+  function toggleComprado(id) {
+    setItens(prev => prev.map(item =>
+      item.id === id ? { ...item, comprado: !item.comprado } : item
+    ))
+  }
+
+  const itensFiltrados = itens.filter(item => {
+    if (filtro === "pendentes") return !item.comprado
+    if (filtro === "comprados") return item.comprado
+    return true
+  })
+
+  const totalItens = itens.length
+  const totalPendentes = itens.filter(item => !item.comprado).length
+
+  return (
+    <div>
       <h1>Lista de Compras</h1>
-      <div className='inputs'>
-        <p>Item:</p>
-        <input type='text' className='inputNome' value={novoNome} onChange={e => setNovoNome(e.target.value)} />
-        <p>Quantidade:</p>
-        <input type='text' className='inputQuantidade' value={quantidade} onChange={e => setQuantidade(e.target.value)}/>
+      <p>Total: {totalItens} | Pendentes: {totalPendentes}</p>
+      <div>
+        <input
+          value={nome}
+          onChange={e => setNome(e.target.value)}
+          placeholder="Nome do item"
+        />
+        <input
+          type="number"
+          value={quantidade}
+          onChange={e => setQuantidade(e.target.value)}
+          min={1}
+        />
+        <button onClick={adicionarItem}>Adicionar</button>
       </div>
-      <button onClick={adicionar}>Adicionar</button>
-      <div className='check'>
-        <input type="checkbox" checked={mostrarComprados} onChange={() => setMostrarComprados(!mostrarComprados)} />
-        <label>Comprados</label>
-        <input type="checkbox" checked={mostrarPendentes} onChange={() => setMostrarPendentes(!mostrarPendentes)} />
-        <label>Pendentes</label>
-      </div>
-      <hr />
-      <div className='relatorio'>
-        <p>Total de Itens: {itens.length}</p>
-        <p>Pendentes: {pendentes.length}</p>
-        <p>Comprados: {comprados.length}</p>
+      <div>
+        <button onClick={() => setFiltro("todos")}>Todos</button>
+        <button onClick={() => setFiltro("pendentes")}>Pendentes</button>
+        <button onClick={() => setFiltro("comprados")}>Comprados</button>
       </div>
       <ul>
-        {itensFiltrados.map((t, i) => (
-          <li key={i}>
-            <input type="checkbox" checked={t.comprado} onChange={() => alternarComprado(i)} />
-            <span style={{ textDecoration: t.comprado && marker===true ? "line-through" : "none" }}>
-              {t.nome} (x{t.quantidade})
+        {itensFiltrados.map(item => (
+          <li key={item.id}>
+            <input
+              type="checkbox"
+              checked={item.comprado}
+              onChange={() => toggleComprado(item.id)}
+            />
+            <span style={{ textDecoration: item.comprado ? "line-through" : "none" }}>
+              {item.nome} — {item.quantidade}x
             </span>
+            <button onClick={() => removerItem(item.id)}>Remover</button>
           </li>
         ))}
       </ul>
@@ -86,4 +80,4 @@ function App() {
   )
 }
 
-export default App;
+export default App

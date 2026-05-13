@@ -1,0 +1,22 @@
+{
+  "receitas": [
+    {
+      "id": 1,
+      "nome": "Bolo de Cenoura",
+      "ingredientes": "cenoura, ovos, óleo, açúcar, farinha, fermento",
+      "favorita": false
+    },
+    {
+      "id": 2,
+      "nome": "Lasanha à Bolonhesa",
+      "ingredientes": "massa, carne moída, molho de tomate, queijo, presunto",
+      "favorita": true
+    },
+    {
+      "id": 3,
+      "nome": "Brigadeiro",
+      "ingredientes": "leite condensado, chocolate em pó, manteiga",
+      "favorita": false
+    }
+  ]
+}
